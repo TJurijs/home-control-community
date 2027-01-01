@@ -1,0 +1,59 @@
+.pump-graph{width:220px;height:120px;display:block;flex:none}
+.pump-graph text{font-size:8px;fill:#8a9b8e;font-family:inherit}
+.graph-grid{stroke:#e0e9e1;stroke-width:.65}
+.graph-point{fill:#4b8d69;stroke:white;stroke-width:1}
+.pump-graph-label{font-size:8px;color:#8b9e8f;margin-top:-5px;margin-bottom:8px}
+.drawer .pump-graph{width:100%;height:auto;margin-top:15px}
+.estimated-curve{fill:none;stroke:#b89652;stroke-width:1.8;stroke-dasharray:4 2;stroke-linejoin:round}
+.pump-graph .graph-point{stroke:#fff;stroke-width:1.2}
+.pump-card .pump-graph{width:236px;height:110px;margin-top:4px}
+.pump-graph{cursor:crosshair;outline-offset:2px}
+.pump-graph .graph-axis-title{font-size:7px;fill:#748b7b}
+.curve-crosshair{stroke:#668776;stroke-width:.8;stroke-dasharray:2 2}
+.curve-hover-dot{fill:#8d713d;stroke:#fff;stroke-width:1.2}
+.curve-axis-box{fill:#315d46;stroke:#fff;stroke-width:.5}
+.pump-graph .curve-axis-value{fill:#fff;font-size:8px;font-weight:600}
+.pump-graph .curve-hover-label{fill:#866c3c;font-size:7px;font-weight:600}
+.history-corner{position:absolute;right:5px;bottom:5px;width:23px;height:23px;display:grid;place-items:center;border:0;border-radius:5px;background:#eaf2ee;color:#537866;cursor:pointer;z-index:2}
+.history-corner .symbol{width:15px;height:15px}
+.history-corner:hover{background:#d6e7dd}
+#history-dialog{width:min(920px,94vw);max-height:88vh;overflow:auto;border:1px solid #cddfd3;border-radius:16px;padding:22px;color:#365442;background:#fbfdfb}
+#history-dialog::backdrop{background:#173b3055}
+.history-head{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.history-head h2{font-size:20px}
+.history-head button,#history-controls select{border:1px solid #cfddd4;background:white;color:#365442;padding:8px 12px;border-radius:7px}
+#history-controls{display:flex;align-items:center;flex-wrap:wrap;gap:12px;font-size:12px}
+#history-chart svg{display:block;width:100%;margin-top:16px}
+#history-chart svg text{font:11px sans-serif;fill:#708577}
+.history-legend{display:flex;gap:20px;flex-wrap:wrap;font-size:13px}
+.history-note,.history-event{font-size:12px;line-height:1.6;color:#73887b}
+.history-overlay:not([hidden]){display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+.history-overlay input{accent-color:#35795b}
+.history-zoom{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:14px}
+.history-zoom button{min-width:32px;min-height:32px;border:1px solid #cfddd4;background:white;color:#365442;border-radius:6px;padding:4px 9px;cursor:pointer}
+.history-zoom button:disabled{opacity:.5;cursor:default}
+.history-plot{position:relative}
+#history-chart .history-plot>svg{margin-top:6px;cursor:crosshair}
+#history-chart .history-plot svg svg{width:auto;margin:0}
+#history-chart svg text.history-outside-axis{fill:#476c87}
+.history-tooltip{position:absolute;z-index:1;pointer-events:none;max-width:calc(100% - 8px);padding:7px 10px;border-radius:7px;border:1px solid #cfddd4;background:#fff;color:#365442;box-shadow:0 2px 8px #173b3022;font-size:12px;line-height:1.4}
+.history-tooltip>*{display:block}
+.history-tooltip span{color:#597264}
+.history-screen-reader{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.curve-caption{display:block;font-size:10px;color:#4c7159;text-align:center;margin:2px 0 4px}
+.curve-pin{color:#386e9d}
+.curve-pin.supply{color:#855581}
+.curve-pin line{stroke:currentColor;stroke-width:1;stroke-dasharray:3 2}
+.curve-pin circle{stroke:currentColor;stroke-width:1.4}
+.curve-pin .baseline{fill:#fcfefb}
+.curve-pin .projected{fill:currentColor}
+.pump-graph .curve-pin text{fill:currentColor;font-weight:600}
+.curve-pin-remove{pointer-events:all;cursor:pointer}
+.curve-pin-remove .curve-pin-hit{fill:transparent;stroke:none}
+.curve-pin-remove .curve-pin-badge{fill:currentColor;stroke:#fff;stroke-width:1}
+.curve-pin-remove path{stroke:#fff;stroke-width:1.4;stroke-linecap:round}
+.curve-pin-remove:hover .curve-pin-badge,.curve-pin-remove:focus .curve-pin-badge{stroke:#253e30;stroke-width:1.5}
+.cards-pump .pump-graph{width:100%;height:auto;max-height:230px;margin:12px 0 4px;touch-action:pan-y}
+.cards-pump .pump-graph-label{font-size:10px;margin:0 0 15px}
+.cards-pump .pump-graph{max-height:245px}
+.pump-graph{touch-action:none}

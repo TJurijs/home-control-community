@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agent access · Home</title><link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/agents.css"><script src="/auth-navigation.js" defer></script><script src="/agent-permissions.js" defer></script></head>
+<body class="permissions-page"><main>
+<header class="page-head"><a href="/#agents">← Agent settings</a><a class="subtle" href="/api-docs">API documentation ↗</a></header>
+<div class="title-row"><span id="title-icon" class="title-icon"></span><div><h1 id="page-title">Create agent token</h1><p class="intro">Choose the devices, readings and controls this agent can use.</p></div></div>
+<p id="error" role="alert" hidden></p><p id="loading">Loading devices…</p>
+<form id="permissions-form" hidden>
+<section class="identity"><label>Agent name<input id="agent-name" required maxlength="48" pattern="[A-Za-z0-9_-]+" placeholder="e.g. Assistant" autocomplete="off"></label><details class="advanced"><summary>Request limit <span id="rate-preview">120 / min</span></summary><label>Requests per minute<input id="request-limit" type="number" min="1" max="600" step="1" value="120" required></label></details></section>
+<section class="quick-section" aria-labelledby="quick-title"><div class="section-heading"><h2 id="quick-title">Quick permissions</h2><button type="button" class="text-button" id="clear-permissions">Clear all</button></div><div id="quick-permissions" class="quick-grid"></div></section>
+<section class="permissions-section"><div class="section-heading"><h2>Devices & parameters</h2><button type="button" class="text-button" id="expand-all">Expand all</button></div>
+<div class="table-tools"><nav id="group-filters" class="group-filters" aria-label="Device groups"></nav><label class="search-label"><span class="sr-only">Find a device or parameter</span><input id="device-search" type="search" placeholder="Find device or parameter…"></label></div>
+<div class="permission-legend"><span><i class="legend-read"></i>Read readings and status</span><span><i class="legend-control"></i>Control changes a setting</span><span class="legend-dependency">Control also enables the required read.</span></div>
+<div id="devices"></div></section>
+<footer class="save-bar"><div><strong id="permission-summary" aria-live="polite"></strong><small>Selected devices only · future devices need a new grant</small></div><div class="save-actions"><a href="/#agents" class="cancel-link">Cancel</a><button id="save" class="primary" type="submit">Create token</button></div></footer>
+</form>
+<section id="issued" hidden aria-label="New token"><h2>Token created</h2><p>Copy it now. It cannot be shown again after leaving this page.</p><div class="token-field"><input id="issued-token" type="password" readonly autocomplete="new-password" aria-label="New agent token"><button type="button" id="peek-token">Peek</button><button type="button" id="copy-token">Copy</button></div><a href="/#agents">Back to Agents</a></section>
+</main></body></html>

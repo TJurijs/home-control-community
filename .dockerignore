@@ -1,0 +1,14 @@
+**
+!Dockerfile
+!LICENSE
+!README.md
+!pyproject.toml
+!network_dashboard/
+!network_dashboard/*.py
+!network_dashboard/static/
+!network_dashboard/static/*.html
+!network_dashboard/static/*.js
+!network_dashboard/static/*.css
+!network_dashboard/static/*.svg
+**/__pycache__/
+**/*.pyc

@@ -1,0 +1,17 @@
+services:
+  dashboard:
+    command: ["serve"]
+    volumes:
+      - home-data:/home/dashboard/data
+    environment:
+      - HOME_PUBLIC_ORIGIN
+      - HOME_ALLOW_CONTROLS
+      - HOME_POLL_SECONDS
+      - SOLARMAN_PLANT
+      - SOLARMAN_TIMEZONE
+      - TUYA_CLIENT_ID
+      - TUYA_SCHEMA
+      - CURVE_1_PREVIEW_MAX
+      - CURVE_2_PREVIEW_MAX
+volumes:
+  home-data: {}

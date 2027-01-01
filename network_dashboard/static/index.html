@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Home Control</title>
+<link rel="icon" href="/favicon.svg"><link rel="stylesheet" href="/charts.css"><link rel="stylesheet" href="/app.css">
+<script src="/heating.js" defer></script><script src="/tile-history.js" defer></script><script src="/app.js" defer></script>
+</head><body>
+<header><div class="wrap bar">
+<a class="brand" href="#overview"><img alt="" src="/favicon.svg" width="32" height="32"> Home Control</a>
+<nav><a href="#overview">Overview</a><a href="#connections">Connections</a><a href="#agents">Agents</a></nav>
+<button id="logout">Sign out</button>
+</div></header>
+<main class="wrap">
+<div class="row heading"><h1 id="page">Overview</h1><span id="mode"></span></div>
+<p role="status" id="status" hidden></p>
+<div id="content">Reading saved measurements…</div>
+</main>
+<dialog id="history-dialog"><div class="history-head"><h2 id="history-title">History</h2><button id="history-close" type="button">Close</button></div><div id="history-controls"></div><div id="history-chart" aria-live="polite"></div></dialog>
+</body></html>

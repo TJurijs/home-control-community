@@ -1,0 +1,18 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "home-operations-mcp"
+version = "0.1.0"
+description = "Scoped stdio MCP adapter for the private Home Operations API"
+requires-python = ">=3.11"
+dependencies = ["mcp==2.3.0"]
+
+[project.scripts]
+home-operations-mcp = "home_mcp.server:main"
+
+[tool.setuptools]
+packages = ["home_mcp"]
+package-dir = {home_mcp = "."}
+include-package-data = false
