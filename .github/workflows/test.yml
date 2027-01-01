@@ -20,10 +20,24 @@ jobs:
       - run: python tests/browser_smoke.py
       - name: Check packaged demo and live configuration
         run: |
-          docker compose -f compose.yaml -f compose.live.yaml config --quiet
+          check_ready() {
+            if ! curl --retry 20 --retry-delay 1 --max-time 4 --retry-all-errors -fsS http://127.0.0.1:8080/readyz; then
+              docker compose logs dashboard
+              return 1
+            fi
+            curl -fsS http://127.0.0.1:8080/login | grep -q 'Home password'
+          }
           docker compose up --build -d
-          curl --retry 20 --retry-delay 1 --retry-connrefused -fsS http://127.0.0.1:8080/readyz
-          curl -fsS http://127.0.0.1:8080/login | grep 'Home password'
+          check_ready
+          docker compose down
+          export COMPOSE_FILE=compose.yaml:compose.live.yaml
+          docker compose run --rm --entrypoint python dashboard -c '
+          import os, secrets
+          from pathlib import Path
+          from network_dashboard.__main__ import initialize
+          initialize(Path(os.environ["HOME_DATA_DIR"]), secrets.token_urlsafe(24))'
+          docker compose up -d
+          check_ready
           docker compose down
       - name: Import standalone MCP adapter
         run: |
